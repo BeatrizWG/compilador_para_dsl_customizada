@@ -1,0 +1,21 @@
+// Deve falhar na Análise Semântica
+
+// Erro 1: Uso de variável não declarada
+resultado = 10 + 5
+
+// Erro 2: Redeclaração da mesma variável no mesmo escopo
+var nota = 7.5
+var nota = 8.0
+
+// Erro 3: Incompatibilidade de tipos (subtração ou divisão com string)
+var texto = "Aula"
+var calculo_invalido = texto - 10
+
+// Erro 4: Tipo de argumento inválido na função nativa (espera int/float, recebeu string)
+var media_errada = calcular_media("oito", 9.0)
+
+// Erro 5: Variável acessada fora de seu escopo
+if (nota > 5.0) {
+    var interna = 100
+}
+print(interna) // 'interna' só existia dentro do bloco do if

@@ -1,0 +1,12 @@
+// Deve falhar na Análise Sintática
+var x = 10
+
+// Erro 1: Falta de chaves obrigatórias no if
+if (x > 5)
+    print("Maior que 5")
+
+// Erro 2: Dois comandos na mesma linha sem quebra de linha
+var a = 1 var b = 2
+
+// Erro 3: Falta de argumento na função nativa (exige 2)
+var m = calcular_media(8.0)

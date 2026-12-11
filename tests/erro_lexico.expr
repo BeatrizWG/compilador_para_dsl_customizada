@@ -1,0 +1,6 @@
+// Deve falhar na Análise Léxica indicando a linha do caractere inválido
+var nota1 = 8.5
+var nota2 = 9.0
+var @media = calcular_media(nota1, nota2) // Erro: '@' não é um token válido
+
+var texto = "String sem aspas no final        // Erro: string não fechada antes da quebra de linha

@@ -1,0 +1,33 @@
+var total_alunos = 3
+var contador = 1
+var media_aprovacao = 7.0
+
+while (contador <= total_alunos) {
+    var nome = "Aluno " + contador
+    var nota1 = 6.5 + (contador * 0.5)
+    var nota2 = 8.0
+
+    // Uso do comando nativo 1
+    var media = calcular_media(nota1, nota2)
+    
+    // Uso do comando nativo 2
+    var status = verificar_aprovacao(media)
+
+    print(nome)
+    print(media)
+
+    if (media >= media_aprovacao && status != "Reprovado") {
+        print("Resultado: Aprovado com sucesso!")
+    } else {
+        print("Resultado: Precisa de recuperacao.")
+    }
+
+    // Teste de bloco aninhado e escopo
+    {
+        var bonus = 0.5
+        var media_com_bonus = media + bonus
+        print(media_com_bonus)
+    }
+
+    contador = contador + 1
+}
