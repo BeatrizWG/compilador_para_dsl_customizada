@@ -1,0 +1,5 @@
+float nota1 = 8.5
+float nota2 = 9.0
+float media = calcular_media(nota1, nota2)
+int aprovado
+print(media)
