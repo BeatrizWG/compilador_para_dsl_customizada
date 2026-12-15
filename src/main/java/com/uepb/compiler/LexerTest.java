@@ -1,7 +1,8 @@
-package com.uepb;
+package com.uepb.compiler;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 
 import org.antlr.v4.runtime.BaseErrorListener;
 import org.antlr.v4.runtime.CharStreams;
@@ -11,12 +12,14 @@ import org.antlr.v4.runtime.Recognizer;
 import org.antlr.v4.runtime.Token;
 
 import com.uepb.exceptions.LexerException;
+import com.uepb.programaLexer;
 
-public class LexerTest {
+public class    LexerTest {
 
     public CommonTokenStream testarAnaliseLexica(File input) throws IOException {
         if (input == null || !input.exists()) {
-            throw new IllegalArgumentException("Arquivo de entrada não encontrado: " + input);
+            String absPath = (input == null) ? "null" : input.getAbsolutePath();
+            throw new IllegalArgumentException("Arquivo de entrada não encontrado: " + absPath);
         }
 
         var charStream = CharStreams.fromPath(input.toPath());
@@ -51,15 +54,18 @@ public class LexerTest {
     }
 
     public static void main(String[] args) {
+        System.out.println("Diretório atual: " + Path.of("").toAbsolutePath());
+
         LexerTest lexerTest = new LexerTest();
-//        File arquivo = new File("tests/erro_lexico.expr");
         File arquivo = new File("tests/teste_valido.expr");
         try {
             lexerTest.testarAnaliseLexica(arquivo);
         } catch (LexerException e) {
             System.err.println(e.getMessage());
+            e.printStackTrace();
         } catch (Exception e) {
             System.err.println("Erro ao executar análise léxica: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 }
