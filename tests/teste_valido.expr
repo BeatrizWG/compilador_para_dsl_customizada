@@ -1,33 +1,38 @@
-var total_alunos = 3
-var contador = 1
-var media_aprovacao = 7.0
+// Fechamento semestral de notas e frequencia da turma
+int total_alunos = 3
+int aluno_atual = 1
+int max_faltas = 10
 
-while (contador <= total_alunos) {
-    var nome = "Aluno " + contador
-    var nota1 = 6.5 + (contador * 0.5)
-    var nota2 = 8.0
+float n1 = 8.5
+float n2 = 7.5
+int faltas = 4
 
-    // Uso do comando nativo 1
-    var media = calcular_media(nota1, nota2)
-    
-    // Uso do comando nativo 2
-    var status = verificar_aprovacao(media)
+while (aluno_atual <= total_alunos) {
+    float media = calcular_media(n1, n2)
+    string status = verificar_aprovacao(media)
 
-    print(nome)
+    print("=========================")
+    print("Aluno numero:")
+    print(aluno_atual)
+    print("Media calculada:")
     print(media)
+    print("Status academico:")
+    print(status)
 
-    if (media >= media_aprovacao && status != "Reprovado") {
-        print("Resultado: Aprovado com sucesso!")
+    // Uso dos operadores logicos && e ||
+    if (media >= 7.0 && faltas <= max_faltas) {
+        print("Resultado final: Aprovado por nota e frequencia!")
     } else {
-        print("Resultado: Precisa de recuperacao.")
+        if (media < 4.0 || faltas > max_faltas) {
+            print("Resultado final: Reprovado direto (nota critica ou excesso de faltas).")
+        } else {
+            print("Resultado final: Encaminhado para Prova Final.")
+        }
     }
 
-    // Teste de bloco aninhado e escopo
-    {
-        var bonus = 0.5
-        var media_com_bonus = media + bonus
-        print(media_com_bonus)
-    }
-
-    contador = contador + 1
+    // Atualiza valores para o proximo aluno da simulacao
+    n1 = n1 - 2.5
+    n2 = n2 - 1.5
+    faltas = faltas + 4
+    aluno_atual = aluno_atual + 1
 }

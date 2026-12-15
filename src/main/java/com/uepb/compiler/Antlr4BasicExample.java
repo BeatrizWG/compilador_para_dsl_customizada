@@ -3,6 +3,7 @@ package com.uepb.compiler;
 import java.io.File;
 import java.io.IOException;
 
+import com.uepb.exceptions.LexerException;
 import org.antlr.v4.runtime.BaseErrorListener;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
@@ -10,8 +11,8 @@ import org.antlr.v4.runtime.RecognitionException;
 import org.antlr.v4.runtime.Recognizer;
 import org.antlr.v4.runtime.Token;
 
-import com.uepb.ExprLexer;
-import com.uepb.ExprParser;
+import com.uepb.programaLexer;
+import com.uepb.programaParser;
 import com.uepb.gui.GuiVizualizerTask;
 import com.uepb.interfaces.CompilerEngine;
 
@@ -20,20 +21,18 @@ public class Antlr4BasicExample implements CompilerEngine{
     @Override
     public void execute(File input, File output, boolean verbose) throws IOException {
         var charStream = CharStreams.fromPath(input.toPath());
-        var lexer = new ExprLexer(charStream);
+        var lexer = new programaLexer(charStream);
         lexer.removeErrorListeners();
         lexer.addErrorListener(new BaseErrorListener() {
             @Override
             public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol,
-                    int line, int column, String message, RecognitionException error) {
-                throw new IllegalArgumentException(
-                    "Erro de sintaxe [%d, %d]: %s".formatted(line, column, message), error
-                );
+                                    int line, int column, String message, RecognitionException error) {
+                throw new LexerException("Erro léxico: " + message, line, column);
             }
         });
         var tokens = new CommonTokenStream(lexer);
-        var parser = new ExprParser(tokens);
-        var tree = parser.prog();
+        var parser = new programaParser(tokens);
+        var tree = parser.programa();
 
         if (parser.getNumberOfSyntaxErrors() > 0) {
             throw new IllegalArgumentException("Erro de sintaxe.");
@@ -52,5 +51,4 @@ public class Antlr4BasicExample implements CompilerEngine{
             guiTask.run();
         }
     }
-
 }
