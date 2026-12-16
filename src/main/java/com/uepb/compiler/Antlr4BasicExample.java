@@ -2,6 +2,7 @@ package com.uepb.compiler;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.stream.Collectors;
 
 import com.uepb.exceptions.LexerException;
 import org.antlr.v4.runtime.BaseErrorListener;
@@ -15,6 +16,8 @@ import com.uepb.programaLexer;
 import com.uepb.programaParser;
 import com.uepb.gui.GuiVizualizerTask;
 import com.uepb.interfaces.CompilerEngine;
+import com.uepb.semantico.Interpretador;
+import com.uepb.semantico.VerificadorTipos;
 
 public class Antlr4BasicExample implements CompilerEngine{
 
@@ -46,6 +49,18 @@ public class Antlr4BasicExample implements CompilerEngine{
             );
         }
 
+        
+        var verificador = new VerificadorTipos();
+        verificador.verificar(tree);
+        if (verificador.temErros()) {
+            throw new IllegalArgumentException(
+                verificador.getErros().stream()
+                    .map(Throwable::getMessage)
+                    .collect(Collectors.joining("\n"))
+            );
+        }
+        new Interpretador(System.out).executar(tree);
+        
         if(verbose){
             var guiTask = new GuiVizualizerTask(parser, tree);
             guiTask.run();
