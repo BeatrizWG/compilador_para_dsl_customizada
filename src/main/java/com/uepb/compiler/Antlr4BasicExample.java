@@ -4,6 +4,7 @@ package com.uepb.compiler;
 import com.uepb.ast.ProgramNode;
 import com.uepb.exceptions.LexerException;
 import com.uepb.exceptions.SemanticException;
+import com.uepb.exceptions.SyntaxException;
 import com.uepb.gui.AstVisualizerFrame;
 import com.uepb.gui.GuiVizualizerTask;
 import com.uepb.interfaces.CompilerEngine;
@@ -47,28 +48,32 @@ public class Antlr4BasicExample implements CompilerEngine {
 
         parser.addErrorListener(new BaseErrorListener() {
             @Override
-            public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol,
-                                    int line, int column, String message, RecognitionException error) {
-                Token token = offendingSymbol instanceof Token ? (Token) offendingSymbol : null;
-                throw new SemanticException(
-                        "Erro de sintaxe: " + message,
-                        token
+            public void syntaxError(
+                    Recognizer<?, ?> recognizer,
+                    Object offendingSymbol,
+                    int line,
+                    int column,
+                    String message,
+                    RecognitionException error
+            ) {
+                throw new SyntaxException(
+                        formatarErroSintatico(message),
+                        line,
+                        column
                 );
             }
         });
 
         ParseTree tree = parser.programa();
 
-        // Verificação de tokens restantes
         if (tokens.LA(1) != Token.EOF) {
 
             Token nextToken = tokens.LT(1);
 
-            throw new SemanticException(
-                    "Erro de sintaxe [%d, %d]: token inesperado '%s'.".formatted(
-                            nextToken.getLine(), nextToken.getCharPositionInLine(), nextToken.getText()
-                    ),
-                    nextToken
+            throw new SyntaxException(
+                    "Token inesperado '%s'.".formatted(nextToken.getText()),
+                    nextToken.getLine(),
+                    nextToken.getCharPositionInLine()
             );
         }
 
@@ -109,5 +114,32 @@ public class Antlr4BasicExample implements CompilerEngine {
         }
 
         return "Erro léxico: " + msg;
+    }
+
+    private String formatarErroSintatico(String message) {
+
+        if (message == null || message.isBlank()) {
+            return "Estrutura sintática inválida.";
+        }
+
+        if (message.startsWith("missing ")) {
+            String token = message.substring(8).split(" at ")[0];
+
+            return "Esperado " + token + ".";
+        }
+
+        if (message.startsWith("extraneous input ")) {
+            return "Token inesperado.";
+        }
+
+        if (message.startsWith("mismatched input ")) {
+            return "Token inesperado. Verifique a estrutura da expressão.";
+        }
+
+        if (message.startsWith("no viable alternative")) {
+            return "Não foi possível reconhecer esta estrutura.";
+        }
+
+        return "Erro na estrutura da expressão.";
     }
 }
