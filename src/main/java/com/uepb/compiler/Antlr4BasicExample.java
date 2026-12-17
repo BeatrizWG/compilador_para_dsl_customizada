@@ -1,3 +1,4 @@
+
 package com.uepb.compiler;
 
 import com.uepb.ast.ProgramNode;
@@ -8,11 +9,12 @@ import com.uepb.gui.GuiVizualizerTask;
 import com.uepb.interfaces.CompilerEngine;
 import com.uepb.programaLexer;
 import com.uepb.programaParser;
-import com.uepb.symbols.TabelaSimbolos;
+import com.uepb.symbols.VerificadorTipos;
+
 import java.io.File;
 import java.io.IOException;
+
 import org.antlr.v4.runtime.BaseErrorListener;
-import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.RecognitionException;
@@ -26,7 +28,9 @@ public class Antlr4BasicExample implements CompilerEngine {
     public void execute(File input, File output, boolean verbose) throws IOException {
         var charStream = CharStreams.fromPath(input.toPath());
         var lexer = new programaLexer(charStream);
+
         lexer.removeErrorListeners();
+
         lexer.addErrorListener(new BaseErrorListener() {
             @Override
             public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol,
@@ -35,16 +39,19 @@ public class Antlr4BasicExample implements CompilerEngine {
             }
         });
 
+        // 2. Análise sintática
         var tokens = new CommonTokenStream(lexer);
         var parser = new programaParser(tokens);
+
         parser.removeErrorListeners();
+
         parser.addErrorListener(new BaseErrorListener() {
             @Override
             public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol,
                                     int line, int column, String message, RecognitionException error) {
                 Token token = offendingSymbol instanceof Token ? (Token) offendingSymbol : null;
                 throw new SemanticException(
-                        "Erro de sintaxe [%d, %d]: %s".formatted(line, column, message),
+                        "Erro de sintaxe: " + message,
                         token
                 );
             }
@@ -52,8 +59,11 @@ public class Antlr4BasicExample implements CompilerEngine {
 
         ParseTree tree = parser.programa();
 
+        // Verificação de tokens restantes
         if (tokens.LA(1) != Token.EOF) {
+
             Token nextToken = tokens.LT(1);
+
             throw new SemanticException(
                     "Erro de sintaxe [%d, %d]: token inesperado '%s'.".formatted(
                             nextToken.getLine(), nextToken.getCharPositionInLine(), nextToken.getText()
@@ -62,33 +72,42 @@ public class Antlr4BasicExample implements CompilerEngine {
             );
         }
 
+        // 3. Construção da AST
         AstBuilderVisitor astBuilder = new AstBuilderVisitor();
+
         ProgramNode ast = (ProgramNode) astBuilder.visit(tree);
 
-        TabelaSimbolos tabelaSimbolos = new TabelaSimbolos();
-        SyntaxScopeVisitor scopeVisitor = new SyntaxScopeVisitor(tabelaSimbolos);
-        ast.accept(scopeVisitor);
+        // 4. Análise semântica de tipos, escopos e declarações
+        VerificadorTipos verificadorTipos = new VerificadorTipos();
 
-        if (scopeVisitor.temErros()) {
-            throw scopeVisitor.getErros().getFirst();
-        }
+        verificadorTipos.verificar(tree);
 
+        // 5. Visualização da AST
         if (verbose) {
+
             AstVisualizerFrame.show(ast);
+
             var guiTask = new GuiVizualizerTask(parser, tree);
             guiTask.run();
         }
     }
 
     private String formatarErroLexico(String msg) {
+
         if (msg == null || msg.isBlank()) {
             return "Erro léxico: caractere ou sequência inválida.";
         }
+
         String prefixo = "token recognition error at: ";
+
         if (msg.startsWith(prefixo)) {
+
             String trecho = msg.substring(prefixo.length()).trim();
-            return "Erro léxico: caractere ou sequência inválida " + trecho + ".";
+
+            return "Erro léxico: caractere ou sequência inválida "
+                    + trecho + ".";
         }
+
         return "Erro léxico: " + msg;
     }
 }

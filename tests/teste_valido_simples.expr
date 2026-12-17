@@ -1,5 +1,13 @@
-float nota1 = 8.5
-float nota2 = 9.0
+int nota1 = 8
+int nota2 = 6
 float media = calcular_media(nota1, nota2)
-int aprovado
+
 print(media)
+
+if (media >= 7) {
+    print("Aprovado")
+} else {
+    print("Reprovado")
+}
+
+verificar_aprovacao(media)

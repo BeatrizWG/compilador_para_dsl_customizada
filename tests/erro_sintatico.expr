@@ -1,7 +1,6 @@
 // Erro sintatico: expressao malformada na condicao do if
-float media = calcular_media(7.0, 8.0)
-int faltas = 2
+int nota = 8
 
-if (media >= 7.0 && ) {
-    print("Faltou o operando direito do &&")
+if (nota >= 7 {
+    print("Aprovado")
 }

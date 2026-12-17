@@ -1,38 +1,46 @@
-// Fechamento semestral de notas e frequencia da turma
-int total_alunos = 3
-int aluno_atual = 1
-int max_faltas = 10
+// Dados do aluno
+string nome = "Maria"
+int nota1 = 8
+int nota2 = 6
+int nota3 = 9
+int quantidade = 3
 
-float n1 = 8.5
-float n2 = 7.5
-int faltas = 4
+// Cálculo da média
+float media = calcular_media(nota1, nota2)
+media = (media + nota3) / quantidade
 
-while (aluno_atual <= total_alunos) {
-    float media = calcular_media(n1, n2)
-    string status = verificar_aprovacao(media)
+// Expressões aritméticas e precedência
+float bonus = (nota1 + nota2) * 0.5
+float resultado = media + bonus / 2
 
-    print("=========================")
-    print("Aluno numero:")
-    print(aluno_atual)
-    print("Media calculada:")
-    print(media)
-    print("Status academico:")
-    print(status)
+// Expressões relacionais e lógicas
+int aprovado = 0
 
-    // Uso dos operadores logicos && e ||
-    if (media >= 7.0 && faltas <= max_faltas) {
-        print("Resultado final: Aprovado por nota e frequencia!")
-    } else {
-        if (media < 4.0 || faltas > max_faltas) {
-            print("Resultado final: Reprovado direto (nota critica ou excesso de faltas).")
-        } else {
-            print("Resultado final: Encaminhado para Prova Final.")
-        }
-    }
-
-    // Atualiza valores para o proximo aluno da simulacao
-    n1 = n1 - 2.5
-    n2 = n2 - 1.5
-    faltas = faltas + 4
-    aluno_atual = aluno_atual + 1
+if (resultado >= 7 && nota1 > 5) {
+    aprovado = 1
+} else {
+    aprovado = 0
 }
+
+// Estrutura de repetição
+int contador = 0
+
+while (contador < 3) {
+    print(contador)
+    contador = contador + 1
+}
+
+// Condicional com operador lógico OU
+if (aprovado == 1 || resultado >= 9) {
+    print("Aluno aprovado")
+} else {
+    print("Aluno reprovado")
+}
+
+// Exibição dos resultados
+print(nome)
+print(media)
+print(resultado)
+
+// Chamada da função de aprovação
+verificar_aprovacao(resultado)

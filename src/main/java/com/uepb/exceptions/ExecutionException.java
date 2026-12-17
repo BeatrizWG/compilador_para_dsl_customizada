@@ -1,9 +1,9 @@
-package com.uepb.semantico;
+package com.uepb.exceptions;
 
-public class ErroExecucao extends RuntimeException {
+public class ExecutionException extends RuntimeException {
     private final int linha;
 
-    public ErroExecucao(int linha, String mensagem) {
+    public ExecutionException(int linha, String mensagem) {
         super("Erro de execucao na linha " + linha + ": " + mensagem);
         this.linha = linha;
     }

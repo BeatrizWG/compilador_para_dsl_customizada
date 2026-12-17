@@ -8,9 +8,11 @@ import com.uepb.interfaces.CompilerEngine;
 
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
+import com.uepb.exceptions.LexerException;
+
 
 @Command(name = "compilador-antlr", mixinStandardHelpOptions = true, version = "1.0",
-    description = "Compila arquivos da linguagem Expr usando ANTLR4"
+    description = "Compila arquivos da linguagem Programa usando ANTLR4"
 )
 public class CompilerCLI implements Callable<Integer>{
 
@@ -34,7 +36,9 @@ public class CompilerCLI implements Callable<Integer>{
         try {
             engine.execute(input, output, verbose);
             return 0;
-        } catch (SemanticException | IllegalArgumentException | ArithmeticException error) {
+        } catch (LexerException | SemanticException |
+                 IllegalArgumentException | ArithmeticException error) {
+
             System.err.println(error.getMessage());
             return 1;
         }

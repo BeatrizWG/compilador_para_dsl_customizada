@@ -1,0 +1,5 @@
+// Erro semantico: tipo incompativel para soma
+string nome = "Maria"
+int idade = 20
+
+int resultado = nome + idade

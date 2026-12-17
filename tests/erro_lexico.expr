@@ -1,4 +1,8 @@
-// Erro lexico: caracteres invalidos (@ e $) fora de strings
-float nota1 = 8.5
-float nota2 = 7.0 @ 2
-int bonus$ = 10
+// Erro lexico: caracteres invalidos (@) 
+float nota = 8.5
+int idade = 20
+float resultado = nota @ idade
+
+
+
+

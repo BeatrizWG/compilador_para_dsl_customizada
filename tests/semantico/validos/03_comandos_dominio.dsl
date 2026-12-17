@@ -1,5 +1,0 @@
-float m = calcular_media(8, 6)
-print(m)
-print(verificar_aprovacao(m))
-verificar_aprovacao(3)
-calcular_media(10, 10)
