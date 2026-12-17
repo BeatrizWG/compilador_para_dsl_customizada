@@ -3,7 +3,6 @@ package com.uepb.compiler;
 
 import com.uepb.ast.ProgramNode;
 import com.uepb.exceptions.LexerException;
-import com.uepb.exceptions.SemanticException;
 import com.uepb.exceptions.SyntaxException;
 import com.uepb.gui.AstVisualizerFrame;
 import com.uepb.gui.GuiVizualizerTask;
@@ -11,6 +10,7 @@ import com.uepb.interfaces.CompilerEngine;
 import com.uepb.programaLexer;
 import com.uepb.programaParser;
 import com.uepb.symbols.VerificadorTipos;
+import com.uepb.interpreter.Interpreter;
 
 import java.io.File;
 import java.io.IOException;
@@ -95,6 +95,10 @@ public class Antlr4BasicExample implements CompilerEngine {
             var guiTask = new GuiVizualizerTask(parser, tree);
             guiTask.run();
         }
+
+        // 6. Execução do programa
+        Interpreter interpreter = new Interpreter();
+        interpreter.executar(ast);
     }
 
     private String formatarErroLexico(String msg) {
